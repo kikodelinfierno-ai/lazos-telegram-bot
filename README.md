@@ -46,7 +46,23 @@ El bot usa *polling* (no necesita URL pública ni webhook), así que corriendo
 
 Para que funcione todo el tiempo sin depender de tu PC, despliega este mismo
 código en un servicio que mantenga procesos vivos, por ejemplo **Railway** o
-**Render** (plan gratuito/bajo costo):
+**Render** (plan gratuito/bajo costo).
+
+### Opción rápida en Render (con Blueprint)
+
+Este repo incluye `render.yaml`, así que Render puede preconfigurar el
+servicio solo:
+
+1. En [Render](https://render.com) → **New** → **Blueprint** → conecta este
+   repositorio de GitHub.
+2. Render detecta `render.yaml` y crea un *worker* con el comando de arranque
+   y las variables ya definidas.
+3. Solo te pedirá rellenar manualmente los dos valores secretos:
+   `TELEGRAM_BOT_TOKEN` y `ANTHROPIC_API_KEY` (no van en el archivo por
+   seguridad).
+4. Confirma y despliega.
+
+### Manual (Railway o Render sin Blueprint)
 
 1. Sube esta carpeta (`lazos-telegram-bot/`) a un repositorio Git.
 2. En Railway/Render: "New Project" → conecta el repo.
