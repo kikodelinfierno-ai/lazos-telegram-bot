@@ -142,7 +142,16 @@ async def ask_claude(chat_id: int, user_text: str) -> str:
         history.append({"role": "user", "content": tool_results})
 
 
+def log_user(update: Update) -> None:
+    user = update.effective_user
+    logger.info(
+        "Mensaje de user_id=%s username=%s nombre=%s chat_id=%s",
+        user.id, user.username, user.full_name, update.effective_chat.id,
+    )
+
+
 async def handle_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    log_user(update)
     chat_histories.pop(update.effective_chat.id, None)
     await update.message.reply_text(
         "¡Hola! Soy el soporte de Lazos Solidarios. Preguntame sobre aportes, carnet, "
@@ -151,6 +160,7 @@ async def handle_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
 
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    log_user(update)
     chat_id = update.effective_chat.id
     text = update.message.text or ""
     await context.bot.send_chat_action(chat_id=chat_id, action="typing")
